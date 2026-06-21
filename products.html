@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produk — Kana Coffee Roasters</title>
+<meta name="description" content="Pilihan single-origin Kana musim ini: Gayo, Toraja, dan Flores. Stok berputar sesuai panen.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- Product Grid ---- */
+  .products-section { background: var(--cream-2); padding: 100px 0; }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .product-card {
+    background: var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px -16px rgba(43,27,18,0.25);
+  }
+  .product-image {
+    aspect-ratio: 1/1;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-image .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .product-tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: rgba(245,239,230,0.92);
+    color: var(--espresso);
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .product-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--sienna);
+    color: var(--cream);
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .product-body { padding: 24px; }
+  .product-origin {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.55);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: var(--ff-display);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .product-notes { font-size: 14px; color: rgba(43,27,18,0.7); margin-bottom: 18px; }
+  .flavor-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .flavor-tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: rgba(43,27,18,0.65);
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .product-price { font-family: var(--ff-display); font-size: 19px; font-weight: 700; }
+  .product-cta {
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .product-card:hover .product-cta { background: var(--sienna); transform: translateY(-2px); }
+
+  /* ---- Size Options ---- */
+  .sizes-row { display: flex; gap: 10px; margin-bottom: 18px; }
+  .size-btn {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    background: none;
+    color: var(--espresso);
+  }
+  .size-btn:hover, .size-btn.active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+
+  /* ---- Subscription Banner ---- */
+  .sub-banner {
+    background: rgb(12, 181, 40);
+    padding: 40px 0;
+  }
+  .sub-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+  .sub-banner .eyebrow { color: var(--gold); }
+  .sub-banner .eyebrow::before { background: var(--gold); }
+  .sub-banner h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    color: rgb(95, 7, 7);
+    margin: 14px 0 12px;
+  }
+  .sub-banner p { font-size: 16px; color: rgba(245,239,230,0.65); max-width: 520px; }
+  .sub-cta {
+    background: var(--gold);
+    color: rgb(60, 7, 7);
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: transform 0.25s, opacity 0.25s;
+    flex-shrink: 0;
+  }
+  .sub-cta:hover { transform: translateY(-3px); opacity: 0.9; }
+
+  /* ---- Testimonials ---- */
+  .testimonials { background: var(--cream); padding: 100px 0; }
+  .t-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    margin-top: 60px;
+  }
+  .t-card { background: var(--cream); padding: 36px 32px; }
+  .t-quote {
+    font-family: var(--ff-display);
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: var(--espresso);
+  }
+  .t-quote::before { content: '\201C'; color: var(--sienna); }
+  .t-quote::after  { content: '\201D'; color: var(--sienna); }
+  .t-person { display: flex; align-items: center; gap: 14px; }
+  .t-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--sienna)); flex-shrink: 0; }
+  .t-name { font-size: 14px; font-weight: 700; }
+  .t-role { font-size: 12px; color: rgba(43,27,18,0.55); }
+
+  @media (max-width: 860px) {
+    .product-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .sub-inner { grid-template-columns: 1fr; }
+    .t-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="roast-track"><div class="roast-fill" id="roastFill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">Pesan Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">&times;</button>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Kontak</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pilihan Origin</p>
+      <h1 class="reveal">Tiga origin andalan<br><em>musim ini</em>.</h1>
+      <p class="reveal">Stok berputar sesuai musim panen. Begitu satu origin habis, kami tidak memaksakan menjualnya lagi sampai panen berikutnya tiba.</p>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="products-section">
+    <div class="wrap">
+      <div class="product-grid">
+
+        <!-- Gayo -->
+        <div class="product-card reveal">
+          <div class="product-image">
+            <div class="bg" style="background:linear-gradient(160deg,#6B7A4F,#C99A4D 70%);"></div>
+            <span class="product-tag">Medium Roast</span>
+            <span class="product-badge">Tersedia</span>
+          </div>
+          <div class="product-body">
+            <div class="product-origin">Gayo, Aceh — 1.400 mdpl</div>
+            <div class="product-name">Gayo Honey Process</div>
+            <p class="product-notes">Dipetik dari kebun Pak Ruslan di Pegunungan Gayo, diproses dengan metode honey untuk mempertahankan manis alami buah kopi.</p>
+            <div class="flavor-tags">
+              <span class="flavor-tag">Karamel</span>
+              <span class="flavor-tag">Jeruk Nipis</span>
+              <span class="flavor-tag">Gula Aren</span>
+            </div>
+            <div class="sizes-row">
+              <button class="size-btn">200gr</button>
+              <button class="size-btn active">500gr</button>
+              <button class="size-btn">1kg</button>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">Rp 95.000</span>
+              <a href="index.html#contact" class="product-cta">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toraja -->
+        <div class="product-card reveal">
+          <div class="product-image">
+            <div class="bg" style="background:linear-gradient(160deg,#C99A4D,#8B4226 70%);"></div>
+            <span class="product-tag">Medium-Dark</span>
+            <span class="product-badge">Tersedia</span>
+          </div>
+          <div class="product-body">
+            <div class="product-origin">Toraja, Sulawesi — 1.600 mdpl</div>
+            <div class="product-name">Toraja Sapan Full Wash</div>
+            <p class="product-notes">Single-origin dari desa Sapan, proses fully washed untuk rasa yang bersih. Ideal untuk espresso dan French press yang kuat.</p>
+            <div class="flavor-tags">
+              <span class="flavor-tag">Rempah</span>
+              <span class="flavor-tag">Dark Chocolate</span>
+              <span class="flavor-tag">Kayu Manis</span>
+            </div>
+            <div class="sizes-row">
+              <button class="size-btn active">200gr</button>
+              <button class="size-btn">500gr</button>
+              <button class="size-btn">1kg</button>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">Rp 105.000</span>
+              <a href="index.html#contact" class="product-cta">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flores -->
+        <div class="product-card reveal">
+          <div class="product-image">
+            <div class="bg" style="background:linear-gradient(160deg,#8B4226,#2B1B12 70%);"></div>
+            <span class="product-tag">Dark Roast</span>
+            <span class="product-badge">Stok Terbatas</span>
+          </div>
+          <div class="product-body">
+            <div class="product-origin">Bajawa, Flores — 1.200 mdpl</div>
+            <div class="product-name">Flores Bajawa Natural</div>
+            <p class="product-notes">Dikeringkan utuh bersama kulitnya di bawah matahari Flores selama 30 hari. Profil rasa paling kompleks dari lineup kami saat ini.</p>
+            <div class="flavor-tags">
+              <span class="flavor-tag">Beri Merah</span>
+              <span class="flavor-tag">Fermentasi Anggur</span>
+              <span class="flavor-tag">Body Berat</span>
+            </div>
+            <div class="sizes-row">
+              <button class="size-btn">200gr</button>
+              <button class="size-btn">500gr</button>
+              <button class="size-btn active">2kg</button>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">Rp 98.000</span>
+              <a href="index.html#contact" class="product-cta">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription Banner -->
+  <section class="sub-banner">
+    <div class="wrap sub-inner">
+      <div>
+        <p class="eyebrow">Langganan Bulanan</p>
+        <h2>Terima kopi segar tiap dua minggu, tanpa harus ingat pesan.</h2>
+        <p>200gr origin pilihan bergilir, dikirim otomatis setiap dua minggu. Bisa dijeda atau dibatalkan kapan saja lewat WhatsApp.</p>
+      </div>
+      <a href="index.html#contact" class="sub-cta">Mulai Langganan</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kata Pelanggan</p>
+        <h2>Yang mereka rasakan setelah seduhan pertama.</h2>
+      </div>
+      <div class="t-grid">
+        <div class="t-card reveal">
+          <p class="t-quote">Pertama kali coba Gayo Honey, saya kaget rasa karamelnya sejelas itu. Sekarang langganan tiap bulan.</p>
+          <div class="t-person">
+            <div class="t-avatar"></div>
+            <div>
+              <div class="t-name">Raja</div>
+              <div class="t-role">Pemilik kedai kopi, Bandung</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card reveal">
+          <p class="t-quote">Tanggal panggang di label itu bikin beda. Saya bisa rasakan kopinya masih hidup saat diseduh.</p>
+          <div class="t-person">
+            <div class="t-avatar"></div>
+            <div>
+              <div class="t-name">Ahmad</div>
+              <div class="t-role">Home barista</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card reveal">
+          <p class="t-quote">Toraja dari Kana jadi house blend tetap di kafe kami. Pelanggan selalu nanya origin-nya dari mana.</p>
+          <div class="t-person">
+            <div class="t-avatar"></div>
+            <div>
+              <div class="t-name">Husain
+              </div>
+              <div class="t-role">Manajer kafe, Jakarta Selatan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+        <p>Specialty coffee single-origin, dipanggang segar dalam batch kecil setiap minggu di Bandung.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="index.html#contact">Langganan Bulanan</a></li>
+          <li><a href="index.html#contact">Kerja Sama Kedai</a></li>
+          <li><a href="index.html#contact">Grosir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></li>
+          <li><a href="tel:+622212345678">(022) 1234 5678</a></li>
+          <li>Bandung, Jawa Barat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kana Coffee Roasters.</span>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+        <a href="#" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Size button toggle
+  document.querySelectorAll('.sizes-row').forEach(row => {
+    row.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

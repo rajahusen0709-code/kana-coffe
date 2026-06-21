@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerita Kami — Kana Coffee Roasters</title>
+<meta name="description" content="Kana dimulai dari dapur sempit di Bandung. Kenali kisah di balik setiap cangkir kopi yang kami panggang.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- About Grid ---- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 70px;
+    align-items: start;
+    padding: 100px 0;
+  }
+  .about-figure { position: sticky; top: 120px; }
+  .roast-jar {
+    aspect-ratio: 3/4;
+    border-radius: 4px;
+    background: linear-gradient(200deg, var(--gold), var(--sienna) 60%, var(--espresso));
+    position: relative;
+    overflow: hidden;
+  }
+  .roast-jar .ring {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+  }
+  .roast-jar .ring.r1 { width: 60%; height: 60%; top: 10%; left: -15%; }
+  .roast-jar .ring.r2 { width: 80%; height: 80%; bottom: -20%; right: -25%; }
+  .about-figure-caption {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.55);
+    margin-top: 16px;
+  }
+  .about-copy p { font-size: 17px; color: rgba(43,27,18,0.82); margin-bottom: 22px; }
+  .about-copy p.lead-text {
+    font-family: var(--ff-display);
+    font-size: 23px;
+    line-height: 1.4;
+    color: var(--espresso);
+  }
+
+  /* ---- Stats ---- */
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--sienna);
+  }
+  .stat-label { font-size: 13px; color: rgba(43,27,18,0.6); margin-top: 6px; }
+
+  /* ---- Values ---- */
+  .values { background: var(--espresso); padding: 100px 0; }
+  .values .eyebrow { color: var(--gold); }
+  .values .eyebrow::before { background: var(--gold); }
+  .values h2 { font-family: var(--ff-display); font-size: clamp(28px,4vw,42px); font-weight: 700; color: var(--cream); margin: 16px 0 56px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(245,239,230,0.12); }
+  .value-card { background: var(--espresso); padding: 40px 32px; }
+  .value-num {
+    font-family: var(--ff-mono);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .value-card h3 { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+  .value-card p { font-size: 15px; color: rgba(245,239,230,0.65); }
+
+  /* ---- Team ---- */
+  .team { background: var(--cream-2); padding: 100px 0; }
+  .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 60px; }
+  .team-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .team-card:hover { transform: translateY(-6px); }
+  .team-photo {
+    aspect-ratio: 1/1;
+    background: linear-gradient(160deg, var(--gold), var(--sienna));
+  }
+  .team-body { padding: 24px; }
+  .team-name { font-family: var(--ff-display); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .team-role { font-family: var(--ff-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sienna); margin-bottom: 12px; }
+  .team-bio { font-size: 14px; color: rgba(43,27,18,0.68); }
+
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-figure { position: static; }
+    .values-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { padding: 60px 0; }
+  }
+  @media (max-width: 560px) {
+    .about-stats { grid-template-columns: 1fr; gap: 18px; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="roast-track"><div class="roast-fill" id="roastFill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">Pesan Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">&times;</button>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Kontak</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Cerita Kami</p>
+      <h1 class="reveal">Lahir dari kekecewaan,<br>tumbuh karena <em>kejujuran</em>.</h1>
+      <p class="reveal">Kana bukan bisnis yang direncanakan di papan tulis. Kami lahir karena pendiri kami frustrasi tidak bisa menemukan kopi specialty yang benar-benar segar.</p>
+    </div>
+  </div>
+
+  <!-- About Story -->
+  <div style="background:var(--cream-2);">
+    <div class="wrap about-grid">
+      <div class="about-figure reveal">
+        <div class="roast-jar">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+        </div>
+        <p class="about-figure-caption">Setiap toples diberi label tanggal panggang, bukan tanggal kedaluwarsa.</p>
+      </div>
+      <div class="about-copy">
+        <p class="lead-text reveal">Kana dimulai dari dapur sempit di Bandung, ketika pendirinya, Arka, kecewa karena kopi specialty selalu terasa "sudah lama" begitu sampai di tangan pembeli.</p>
+        <p class="reveal">Maka sejak hari pertama, kami memutuskan satu aturan yang tidak pernah dilanggar: panggang dalam jumlah kecil, kirim dalam hitungan hari, dan selalu cantumkan tanggal panggang di setiap kemasan — bukan tanggal kedaluwarsa.</p>
+        <p class="reveal">Karena kopi yang baik tidak pernah sempat kedaluwarsa di rak kami.</p>
+        <p class="reveal">Hari ini kami bekerja langsung dengan dua belas kelompok tani di Sumatra dan Sulawesi, membayar di atas harga pasar, dan memanggang setiap Selasa pagi di unit roasting kami sendiri di Cihampelas, Bandung.</p>
+        <div class="about-stats reveal">
+          <div><div class="stat-num">12</div><div class="stat-label">Kelompok tani mitra</div></div>
+          <div><div class="stat-num">48j</div><div class="stat-label">Maks. umur panggang saat kirim</div></div>
+          <div><div class="stat-num">6th</div><div class="stat-label">Memanggang sejak 2018</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <section class="values">
+    <div class="wrap">
+      <p class="eyebrow reveal">Nilai Kami</p>
+      <h2 class="reveal">Tiga prinsip yang tidak pernah kami kompromikan.</h2>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <span class="value-num">01</span>
+          <h3>Kesegaran di atas segalanya</h3>
+          <p>Kami tidak menyimpan stok berminggu-minggu. Setiap batch dipanggang sesuai pesanan yang masuk minggu itu.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="value-num">02</span>
+          <h3>Transparan dari awal</h3>
+          <p>Tanggal panggang tercetak di setiap kemasan. Petani mitra tercantum di website. Kami tidak menyembunyikan dari mana kopi kami berasal.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="value-num">03</span>
+          <h3>Harga adil ke petani</h3>
+          <p>Kami membayar di atas harga kopi konvensional dan membangun hubungan jangka panjang, bukan transaksi musiman.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Tim Kana</p>
+        <h2>Orang-orang di balik setiap panggang.</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo" style="background:linear-gradient(160deg,var(--gold),var(--sienna));"></div>
+          <div class="team-body">
+            <div class="team-name">Arka Pradipta</div>
+            <div class="team-role">Pendiri &amp; Head Roaster</div>
+            <p class="team-bio">Mantan insinyur yang meninggalkan kantornya demi drum roaster secondhand. Kini memimpin semua keputusan profil panggang di Kana.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo" style="background:linear-gradient(160deg,var(--sienna),var(--espresso));"></div>
+          <div class="team-body">
+            <div class="team-name">Risa Andini</div>
+            <div class="team-role">Green Bean Buyer</div>
+            <p class="team-bio">Dua kali setahun, Risa turun langsung ke kebun petani mitra untuk memilih biji hijau terbaik sebelum musim panen habis.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo" style="background:linear-gradient(160deg,var(--green-bean),var(--gold));"></div>
+          <div class="team-body">
+            <div class="team-name">Tomi Sanjaya</div>
+            <div class="team-role">Quality Control</div>
+            <p class="team-bio">Setiap batch melewati cupping session bersama Tomi sebelum dikemas. Tidak ada yang lolos tanpa persetujuannya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+        <p>Specialty coffee single-origin, dipanggang segar dalam batch kecil setiap minggu di Bandung.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="process.html">process</a></li>
+          <li><a href="products.html">products</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="index.html#contact">Langganan Bulanan</a></li>
+          <li><a href="index.html#contact">Kerja Sama Kedai</a></li>
+          <li><a href="index.html#contact">Grosir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></li>
+          <li><a href="tel:+622212345678">+6282278140544</a></li>
+          <li>Bandung, Jawa Barat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kana Coffee Roasters.</span>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+        <a href="#" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

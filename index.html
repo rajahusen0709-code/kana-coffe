@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kana Coffee Roasters — Specialty Coffee dari Petani ke Cangkirmu</title>
+<meta name="description" content="Kana Coffee Roasters memanggang biji kopi single-origin pilihan langsung dari petani Indonesia.">
+<meta name="keywords" content="kopi specialty, single origin, roastery, kopi premium Indonesia">
+<meta property="og:title" content="Kana Coffee Roasters">
+<meta property="og:description" content="Specialty coffee single-origin, dipanggang segar tiap minggu.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- Hero ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 80px;
+    position: relative;
+    background: var(--cream);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--sienna); }
+  .hero p.lead {
+    font-size: 18px;
+    color: rgba(61, 38, 25, 0.75);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--green-bean) 0%, var(--gold) 35%, var(--sienna) 65%, var(--espresso) 100%);
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 25% 30%, rgba(0,0,0,0.18) 0%, transparent 8%),
+      radial-gradient(circle at 60% 55%, rgba(0,0,0,0.18) 0%, transparent 7%),
+      radial-gradient(circle at 80% 20%, rgba(0,0,0,0.15) 0%, transparent 6%),
+      radial-gradient(circle at 40% 75%, rgba(0,0,0,0.18) 0%, transparent 9%),
+      radial-gradient(circle at 15% 80%, rgba(0,0,0,0.15) 0%, transparent 6%);
+  }
+  .stage-label {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    color: #fff;
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: 28px; left: 28px;
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-cue .line { width: 1px; height: 32px; background: rgba(43,27,18,0.3); position: relative; overflow: hidden; }
+  .scroll-cue .line::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 10px;
+    background: var(--sienna);
+    animation: scrollline 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollline { 0% { top: -10px; } 100% { top: 32px; } }
+
+  /* ---- Section Promo ---- */
+  .home-sections {
+    background: var(--cream-2);
+    padding: 100px 0;
+  }
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    margin-top: 60px;
+  }
+  .promo-card {
+    background: var(--cream-2);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: background 0.3s ease;
+  }
+  .promo-card:hover { background: var(--cream); }
+  .promo-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--sienna);
+    opacity: 0.85;
+  }
+  .promo-card h3 { font-family: var(--ff-display); font-size: 20px; font-weight: 700; }
+  .promo-card p { font-size: 14px; color: rgba(43,27,18,0.65); }
+  .promo-card a {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-top: auto;
+  }
+  .promo-card a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 120px; }
+    .hero-visual { order: -1; aspect-ratio: 16/10; }
+    .promo-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .promo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="roast-track"><div class="roast-fill" id="roastFill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="process.html">process</a></li>
+        <li><a href="products.html">products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">Pesan Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose" aria-label="Tutup menu">&times;</button>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Kontak</a></li>
+  </ul>
+</div>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Specialty Coffee Roastery — Sejak 2018</p>
+        <h1>Dari kebun petani<br>ke <em>cangkir</em> yang kamu pegang.</h1>
+        <p class="lead">Kana memanggang biji kopi single-origin dari Gayo, Toraja, dan Flores dalam batch kecil setiap minggu — jadi yang kamu seduh selalu segar, bukan stok gudang.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn-primary">Lihat Produk</a>
+          <a href="about.html" class="btn-secondary">Baca Cerita Kami</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stage-label">
+          <span>Green Bean</span>
+          <span>Dark Roast</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span> Scroll</div>
+  </section>
+
+  <!-- Promo Section -->
+  <section class="home-sections">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Apa yang Kami Tawarkan</p>
+        <h2>Lebih dari sekadar kopi.</h2>
+        <p>Setiap keputusan yang kami buat — dari pemilihan petani sampai waktu pengiriman — dibuat untuk satu tujuan: kopi terbaik di cangkirmu.</p>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card reveal">
+          <div class="promo-icon" style="background:var(--green-bean);"></div>
+          <h3>Cerita Kami</h3>
+          <p>Berawal dari dapur sempit Bandung, kini kami mitra 12 kelompok tani di seluruh Nusantara.</p>
+          <a href="about.html">Kenali Kana &rarr;</a>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-icon" style="background:var(--gold);"></div>
+          <h3>Proses Roasting</h3>
+          <p>Dipanggang setiap Selasa dalam batch 5–8 kg. Tidak lebih, tidak kurang — demi konsistensi rasa.</p>
+          <a href="process.html">Lihat Proses &rarr;</a>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-icon" style="background:var(--sienna);"></div>
+          <h3>Pilihan Origin</h3>
+          <p>Gayo, Toraja, Flores — tiga origin andalan musim ini, berputar sesuai panen.</p>
+          <a href="products.html">Lihat Produk &rarr;</a>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-icon" style="background:var(--espresso);"></div>
+          <h3>Pertanyaan Umum</h3>
+          <p>Honey process vs natural? Biji atau bubuk? Kami jawab semua di sini.</p>
+          <a href="faq.html">Buka FAQ &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background:var(--cream); padding:120px 0;">
+    <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:70px;">
+      <div class="reveal">
+        <p class="eyebrow">Hubungi Kami</p>
+        <h2 style="font-family:var(--ff-display);font-size:clamp(28px,3.5vw,38px);font-weight:700;margin:18px 0 20px;">Ada pertanyaan sebelum pesan?</h2>
+        <p style="font-size:17px;color:rgba(43,27,18,0.75);margin-bottom:32px;">Tim kami biasanya membalas dalam waktu kurang dari sehari kerja.</p>
+        <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);">
+          <span style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.5);width:90px;flex-shrink:0;">Email</span>
+          <span style="font-size:14px;font-weight:600;"><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></span>
+        </div>
+        <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);">
+          <span style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.5);width:90px;flex-shrink:0;">Telepon</span>
+          <span style="font-size:14px;font-weight:600;"><a href="tel:+622212345678">+6282278140544</a></span>
+        </div>
+        <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);">
+          <span style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.5);width:90px;flex-shrink:0;">Alamat</span>
+          <span style="font-size:14px;font-weight:600;">Jl. Cihampelas No. 88, Bandung</span>
+        </div>
+        <div style="display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);">
+          <span style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.5);width:90px;flex-shrink:0;">Roasting</span>
+          <span style="font-size:14px;font-weight:600;">Selasa &amp; Jumat, 08.00–16.00 WIB</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:22px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.6);" for="c-name">Nama</label>
+            <input id="c-name" type="text" placeholder="Nama lengkap kamu" required style="background:var(--cream-2);border:1px solid var(--line);border-radius:2px;padding:14px 16px;font-size:15px;color:var(--espresso);transition:border-color .25s;font-family:var(--ff-body);">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.6);" for="c-email">Email</label>
+            <input id="c-email" type="email" placeholder="nama@email.com" required style="background:var(--cream-2);border:1px solid var(--line);border-radius:2px;padding:14px 16px;font-size:15px;color:var(--espresso);transition:border-color .25s;font-family:var(--ff-body);">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(43,27,18,0.6);" for="c-msg">Pesan</label>
+            <textarea id="c-msg" placeholder="Tulis pertanyaan kamu..." required rows="5" style="background:var(--cream-2);border:1px solid var(--line);border-radius:2px;padding:14px 16px;font-size:15px;color:var(--espresso);resize:vertical;font-family:var(--ff-body);"></textarea>
+          </div>
+          <button type="submit" style="background:var(--espresso);color:var(--cream);padding:16px 32px;font-size:14px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;align-self:flex-start;transition:background .25s,transform .2s;">Kirim Pesan</button>
+          <div id="formSuccess" style="display:none;background:rgba(107,122,79,0.12);border:1px solid var(--green-bean);color:var(--green-bean);padding:14px 18px;border-radius:2px;font-size:14px;font-weight:600;">Terkirim! Tim kami akan segera membalas.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+        <p>Specialty coffee single-origin, dipanggang segar dalam batch kecil setiap minggu di Bandung.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="process.html">process</a></li>
+          <li><a href="products.html">products</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="index.html#contact">Langganan Bulanan</a></li>
+          <li><a href="index.html#contact">Kerja Sama Kedai</a></li>
+          <li><a href="index.html#contact">Grosir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></li>
+          <li><a href="tel:+622212345678">+6282278140544</a></li>
+          <li>Bandung, Jawa Barat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kana Coffee Roasters. Semua hak dilindungi.</span>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+        <a href="#" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Contact form demo
+  const form = document.getElementById('contactForm');
+  const succ = document.getElementById('formSuccess');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      succ.style.display = 'block';
+      form.reset();
+      setTimeout(() => succ.style.display = 'none', 5000);
+    });
+  }
+</script>
+</body>
+</html>

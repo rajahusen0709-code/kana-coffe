@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Kana Coffee Roasters</title>
+<meta name="description" content="Jawaban untuk pertanyaan umum seputar produk, pengiriman, langganan, dan cara seduh kopi Kana.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- FAQ Accordion ---- */
+  .faq-section { background: var(--cream); padding: 100px 0; }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* Sidebar kategori */
+  .faq-sidebar { position: sticky; top: 120px; }
+  .faq-sidebar h3 {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.5);
+    margin-bottom: 16px;
+  }
+  .faq-cat-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .faq-cat-list a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(43,27,18,0.65);
+    transition: background 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+  }
+  .faq-cat-list a:hover,
+  .faq-cat-list a.active {
+    background: rgba(139,66,38,0.07);
+    color: var(--sienna);
+    border-left-color: var(--sienna);
+  }
+
+  /* FAQ groups */
+  .faq-group { margin-bottom: 56px; }
+  .faq-group:last-child { margin-bottom: 0; }
+  .faq-group-title {
+    font-family: var(--ff-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--line);
+  }
+  .faq-item { border-top: 1px solid var(--line); }
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 20px;
+  }
+  .faq-q-text {
+    font-family: var(--ff-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--espresso);
+  }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    position: relative;
+  }
+  .faq-icon::before, .faq-icon::after {
+    content: '';
+    position: absolute;
+    background: var(--sienna);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .faq-icon::before { width: 16px; height: 2px; }
+  .faq-icon::after  { width: 2px; height: 16px; transition: transform 0.3s ease; }
+  .faq-item.open .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg) scaleY(0); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-a-inner { padding-bottom: 24px; font-size: 15px; color: rgba(43,27,18,0.72); max-width: 580px; line-height: 1.7; }
+
+  /* ---- Still Confused CTA ---- */
+  .confused { background: var(--cream-2); padding: 100px 0; }
+  .confused-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .confused h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
+    margin: 16px 0 18px;
+  }
+  .confused p { font-size: 17px; color: rgba(43,27,18,0.72); margin-bottom: 32px; }
+  .contact-options { display: flex; flex-direction: column; gap: 16px; }
+  .contact-opt {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .contact-opt:hover { box-shadow: 0 8px 24px -8px rgba(43,27,18,0.15); transform: translateY(-2px); }
+  .opt-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .opt-label {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.5);
+    margin-bottom: 4px;
+  }
+  .opt-value { font-size: 16px; font-weight: 700; color: var(--espresso); }
+  .opt-value a:hover { color: var(--sienna); }
+
+  @media (max-width: 860px) {
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    .faq-sidebar { position: static; }
+    .faq-cat-list { flex-direction: row; flex-wrap: wrap; }
+    .confused-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="roast-track"><div class="roast-fill" id="roastFill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">Pesan Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">&times;</button>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Kontak</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pertanyaan Umum</p>
+      <h1 class="reveal">Hal yang sering<br><em>ditanyakan</em>.</h1>
+      <p class="reveal">Mulai dari soal proses, pengiriman, sampai cara seduh terbaik. Kalau pertanyaanmu tidak ada di sini, hubungi kami langsung.</p>
+    </div>
+  </div>
+
+  <!-- FAQ Body -->
+  <section class="faq-section">
+    <div class="wrap faq-layout">
+
+      <!-- Sidebar -->
+      <aside class="faq-sidebar reveal">
+        <h3>Kategori</h3>
+        <ul class="faq-cat-list">
+          <li><a href="#produk" class="active">Produk</a></li>
+          <li><a href="#pengiriman">Pengiriman</a></li>
+          <li><a href="#langganan">Langganan</a></li>
+          <li><a href="#seduh">Cara Seduh</a></li>
+          <li><a href="#kerja-sama">Kerja Sama</a></li>
+        </ul>
+      </aside>
+
+      <!-- FAQ Content -->
+      <div>
+
+        <!-- Produk -->
+        <div class="faq-group reveal" id="produk">
+          <div class="faq-group-title">Produk</div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apa itu single-origin dan bedanya dengan blend?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Single-origin artinya kopi berasal dari satu tempat spesifik — kebun, desa, atau wilayah tertentu. Blend mencampur beberapa origin untuk menciptakan rasa yang konsisten sepanjang tahun. Kana hanya menjual single-origin karena kami ingin kamu bisa merasakan karakter unik tiap daerah penghasil kopi Indonesia.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apa beda honey process, full wash, dan natural?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Ketiganya adalah metode pengolahan biji kopi setelah dipanen. Honey process menyisakan sedikit lapisan lendir buah saat dikeringkan, menghasilkan rasa yang lebih manis dan bertekstur. Full wash dicuci bersih sehingga rasanya lebih bersih dan terang. Natural dikeringkan dengan kulit buah utuh selama 3–5 minggu, menghasilkan rasa buah dan fermentasi yang paling intens.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Bisa pesan dalam bentuk biji utuh atau sudah digiling?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Bisa keduanya. Kami selalu menyarankan biji utuh karena rasa paling terjaga. Namun jika kamu belum punya grinder, cantumkan metode seduh kamu saat memesan (V60, French press, Aeropress, stovetop, atau espresso) dan kami akan menyesuaikan tingkat kehalusan gilingan.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Bagaimana cara menyimpan kopi agar tetap segar?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Simpan di tempat gelap, sejuk, dan kedap udara — jauh dari sinar matahari, panas kompor, atau freezer. Kantong kami sudah dilengkapi valve satu arah yang menjaga kesegaran hingga tiga minggu setelah dipanggang. Setelah dibuka, idealnya habiskan dalam 2–3 minggu.</div></div>
+          </div>
+        </div>
+
+        <!-- Pengiriman -->
+        <div class="faq-group reveal" id="pengiriman">
+          <div class="faq-group-title">Pengiriman</div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Berapa lama kopi sampai setelah dipanggang?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Kami memanggang setiap Selasa dan mengirim dalam 24–48 jam setelahnya. Untuk Jabodetabek biasanya tiba 1–2 hari kerja, luar Jawa 3–5 hari tergantung ekspedisi. Tanggal panggang selalu tercetak di label sehingga kamu bisa hitung sendiri kesegarannya.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Ekspedisi apa yang digunakan untuk pengiriman?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Kami menggunakan JNE, SiCepat, dan Anteraja tergantung lokasi tujuan. Untuk Bandung dan sekitarnya tersedia kurir motor same-day dengan biaya tambahan. Kamu bisa pilih ekspedisi saat checkout via WhatsApp.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apakah ada biaya pengiriman gratis?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Gratis ongkir untuk pembelian di atas Rp 250.000 ke seluruh Jawa dan Bali. Untuk wilayah lainnya, ongkir dihitung berdasarkan berat dan jarak. Pelanggan langganan bulanan mendapat gratis ongkir untuk setiap pengiriman tanpa minimum pembelian.</div></div>
+          </div>
+        </div>
+
+        <!-- Langganan -->
+        <div class="faq-group reveal" id="langganan">
+          <div class="faq-group-title">Langganan Bulanan</div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Bagaimana cara kerja paket langganan?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Daftar sekali lewat WhatsApp, lalu kopi 200gr dikirim otomatis setiap dua minggu dengan origin bergilir. Kamu tidak perlu ingat memesan — kami yang ingatkan sehari sebelum pengiriman dan kamu bisa konfirmasi atau ubah jadwal saat itu.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apakah langganan bisa dijeda atau dibatalkan?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Bisa, kapan saja, tanpa penalti. Cukup hubungi kami lewat WhatsApp minimal 3 hari sebelum jadwal pengiriman berikutnya. Tidak ada kontrak jangka panjang — kamu bisa berhenti kapan pun kamu mau.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Bisakah saya memilih origin untuk langganan?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Untuk paket standar, origin dipilihkan oleh tim kami berdasarkan stok terbaik minggu itu. Namun jika ada preferensi (misalnya selalu ingin medium roast atau tidak ingin natural process), cantumkan saat mendaftar dan kami akan mengikuti selama stok memungkinkan.</div></div>
+          </div>
+        </div>
+
+        <!-- Cara Seduh -->
+        <div class="faq-group reveal" id="seduh">
+          <div class="faq-group-title">Cara Seduh</div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Metode seduh apa yang direkomendasikan untuk pemula?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">French press adalah yang paling mudah untuk mulai — tidak butuh keahlian tuang khusus, dan hasilnya sudah enak. Selanjutnya coba Aeropress yang lebih fleksibel. V60 dan pour-over lainnya butuh sedikit latihan teknik tuang, tapi hasilnya paling memperlihatkan karakter origin kopi.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Berapa rasio kopi dan air yang ideal?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Titik awal yang kami sarankan: 15 gram kopi untuk 250ml air (rasio 1:16). Dari situ, sesuaikan sesuai selera — lebih banyak kopi untuk rasa lebih kuat, kurangi jika terasa terlalu pekat. Suhu air ideal: 90–94°C untuk medium roast, 85–90°C untuk dark roast.</div></div>
+          </div>
+        </div>
+
+        <!-- Kerja Sama -->
+        <div class="faq-group reveal" id="kerja-sama">
+          <div class="faq-group-title">Kerja Sama &amp; Grosir</div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apakah Kana melayani pembelian grosir untuk kedai?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Ya. Kami memiliki harga khusus untuk pembelian mulai dari 5kg per bulan. Tersedia juga opsi white-label (kemasan dengan nama kedaimu) untuk pembelian minimum 10kg per origin per bulan. Hubungi kami lewat email untuk proposal kerja sama.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span class="faq-q-text">Apakah bisa kunjungan ke unit roasting?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">Kami membuka sesi kunjungan setiap Selasa dan Jumat — hari roasting kami. Kamu bisa melihat proses langsung dan ikut cupping session jika tertarik. Daftar minimal 3 hari sebelumnya lewat WhatsApp karena kapasitas terbatas 4 orang per sesi.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Still Confused -->
+  <section class="confused">
+    <div class="wrap confused-inner">
+      <div class="reveal">
+        <p class="eyebrow">Masih ada pertanyaan?</p>
+        <h2>Tim kami biasanya balas dalam satu hari kerja.</h2>
+        <p>Pertanyaanmu tidak ada di atas? Hubungi kami langsung — kami senang menjawab soal kopi, proses, pengiriman, atau kerja sama apapun.</p>
+      </div>
+      <div class="contact-options reveal">
+        <div class="contact-opt">
+          <div class="opt-icon" style="background:var(--green-bean);">WA</div>
+          <div>
+            <div class="opt-label">WhatsApp</div>
+            <div class="opt-value"><a href="https://wa.me/62812345678">+62 812 3456 789</a></div>
+          </div>
+        </div>
+        <div class="contact-opt">
+          <div class="opt-icon" style="background:var(--sienna);">@</div>
+          <div>
+            <div class="opt-label">Email</div>
+            <div class="opt-value"><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></div>
+          </div>
+        </div>
+        <div class="contact-opt">
+          <div class="opt-icon" style="background:var(--espresso);">IG</div>
+          <div>
+            <div class="opt-label">Instagram</div>
+            <div class="opt-value"><a href="#">@kanacoffee.id</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+        <p>Specialty coffee single-origin, dipanggang segar dalam batch kecil setiap minggu di Bandung.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="process.html">process</a></li>
+          <li><a href="products.html">products</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="index.html#contact">Langganan Bulanan</a></li>
+          <li><a href="index.html#contact">Kerja Sama Kedai</a></li>
+          <li><a href="index.html#contact">Grosir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></li>
+          <li><a href="tel:+622212345678">+6282278140544</a></li>
+          <li>Bandung, Jawa Barat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kana Coffee Roasters.</span>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+        <a href="#" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Sidebar active link on scroll
+  const groups = document.querySelectorAll('.faq-group');
+  const catLinks = document.querySelectorAll('.faq-cat-list a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    groups.forEach(g => {
+      if (window.scrollY >= g.offsetTop - 160) current = g.id;
+    });
+    catLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proses Roasting — Kana Coffee Roasters</title>
+<meta name="description" content="Bagaimana Kana memanggang kopi — dari biji hijau petani hingga sampai di cangkirmu dalam 48 jam.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- Process List ---- */
+  .process-section { background: var(--cream); padding: 100px 0; }
+  .process-list { display: flex; flex-direction: column; }
+  .process-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    transition: padding-left 0.3s ease, background 0.3s ease;
+  }
+  .process-item:last-child { border-bottom: 1px solid var(--line); }
+  .process-item:hover { padding-left: 12px; background: rgba(139,66,38,0.04); }
+  .process-stage {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sienna);
+  }
+  .process-stage .swatch {
+    display: block;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+  .process-name {
+    font-family: var(--ff-display);
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .process-desc { font-size: 15px; color: rgba(43,27,18,0.7); }
+
+  /* ---- Roast Spectrum ---- */
+  .spectrum { background: var(--cream-2); padding: 100px 0; }
+  .spectrum-bar {
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--green-bean), var(--gold) 40%, var(--sienna) 70%, var(--espresso));
+    margin: 48px 0 24px;
+    position: relative;
+  }
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(43,27,18,0.55);
+  }
+  .roast-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); margin-top: 48px; }
+  .roast-card { background: var(--cream-2); padding: 28px 24px; transition: background 0.3s; }
+  .roast-card:hover { background: var(--cream); }
+  .roast-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+  }
+  .roast-card h3 { font-family: var(--ff-display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .roast-card p { font-size: 14px; color: rgba(43,27,18,0.65); }
+  .roast-card .temp {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--sienna);
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- Equipment ---- */
+  .equipment { background: var(--espresso); padding: 100px 0; }
+  .equipment .eyebrow { color: var(--gold); }
+  .equipment .eyebrow::before { background: var(--gold); }
+  .equipment h2 { font-family: var(--ff-display); font-size: clamp(28px,4vw,42px); font-weight: 700; color: var(--cream); margin: 16px 0 56px; max-width: 600px; line-height: 1.2; }
+  .equip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,239,230,0.12); }
+  .equip-item { background: var(--espresso); padding: 36px 32px; }
+  .equip-label {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .equip-item h3 { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--cream); margin-bottom: 10px; }
+  .equip-item p { font-size: 15px; color: rgba(245,239,230,0.6); }
+
+  @media (max-width: 860px) {
+    .process-item { grid-template-columns: 1fr; gap: 14px; }
+    .roast-cards { grid-template-columns: 1fr 1fr; }
+    .equip-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .roast-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="roast-track"><div class="roast-fill" id="roastFill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">Pesan Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">&times;</button>
+  <ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Kontak</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Cara Kami Bekerja</p>
+      <h1 class="reveal">Empat tahap, satu<br><em>batch kecil</em> setiap kali.</h1>
+      <p class="reveal">Kami tidak memanggang ribuan kilo sekaligus. Setiap batch 5–8 kg dipanggang dengan penuh perhatian agar profil rasa tiap origin tetap terjaga.</p>
+    </div>
+  </div>
+
+  <!-- Process Steps -->
+  <section class="process-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Tahapan</p>
+        <h2>Dari kebun ke cangkirmu, empat langkah.</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item reveal">
+          <div class="process-stage">
+            <span class="swatch" style="background:var(--green-bean);"></span>
+            Tahap 01
+          </div>
+          <div class="process-name">Petik &amp; Sortir</div>
+          <div class="process-desc">Biji ceri kopi dipetik manual saat matang penuh oleh petani mitra kami. Setelah panen, biji disortir ketat untuk membuang biji cacat, mengambang, atau belum matang sebelum diproses lebih lanjut.</div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-stage">
+            <span class="swatch" style="background:var(--gold);"></span>
+            Tahap 02
+          </div>
+          <div class="process-name">Green Bean Masuk</div>
+          <div class="process-desc">Biji hijau dikirim langsung dari kelompok tani ke gudang kami di Bandung dalam waktu kurang dari dua minggu setelah pengolahan. Kami hanya menyimpan green bean maksimal satu musim panen.</div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-stage">
+            <span class="swatch" style="background:var(--sienna);"></span>
+            Tahap 03
+          </div>
+          <div class="process-name">Roasting Mingguan</div>
+          <div class="process-desc">Setiap Selasa pagi, roastmaster kami memanggang per origin dalam batch 5–8 kilo menggunakan drum roaster 12 kg. Setiap roast dimonitor suhu dan waktu dengan profil yang sudah dikembangkan selama bulan trial.</div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-stage">
+            <span class="swatch" style="background:var(--espresso);"></span>
+            Tahap 04
+          </div>
+          <div class="process-name">Dikemas &amp; Dikirim</div>
+          <div class="process-desc">Setelah degassing 12–24 jam, kopi dikemas dalam kantong valve satu arah kedap udara dan dikirim dalam 24–48 jam setelah panggang. Tanggal panggang selalu tercetak di label — tidak pernah disembunyikan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roast Spectrum -->
+  <section class="spectrum">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Tingkat Panggang</p>
+        <h2>Kami memanggang di empat titik spectrum.</h2>
+        <p>Profil panggang dipilih sesuai karakter origin — bukan preferensi pasar massal.</p>
+      </div>
+      <div class="spectrum-bar reveal"></div>
+      <div class="spectrum-labels reveal">
+        <span>Green Bean</span>
+        <span>Light</span>
+        <span>Medium</span>
+        <span>Dark</span>
+      </div>
+      <div class="roast-cards">
+        <div class="roast-card reveal">
+          <div class="roast-dot" style="background:var(--green-bean);"></div>
+          <h3>Light Roast</h3>
+          <p>Rasa buah dan floral paling menonjol. Cocok untuk metode pour-over dan V60.</p>
+          <div class="temp">195–205°C</div>
+        </div>
+        <div class="roast-card reveal">
+          <div class="roast-dot" style="background:var(--gold);"></div>
+          <h3>Medium Roast</h3>
+          <p>Keseimbangan antara keasaman buah dan body. Serba bisa untuk semua metode seduh.</p>
+          <div class="temp">210–220°C</div>
+        </div>
+        <div class="roast-card reveal">
+          <div class="roast-dot" style="background:var(--sienna);"></div>
+          <h3>Medium-Dark</h3>
+          <p>Body lebih tebal, rasa karamel dan coklat mulai muncul. Ideal untuk French press dan espresso.</p>
+          <div class="temp">225–230°C</div>
+        </div>
+        <div class="roast-card reveal">
+          <div class="roast-dot" style="background:var(--espresso);"></div>
+          <h3>Dark Roast</h3>
+          <p>Bold, smoky, dengan after-taste panjang. Kami jarang memanggang segelap ini kecuali untuk origin khusus.</p>
+          <div class="temp">235–240°C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment -->
+  <section class="equipment">
+    <div class="wrap">
+      <p class="eyebrow reveal">Peralatan</p>
+      <h2 class="reveal">Mesin yang kami pakai bukan yang termahal — tapi yang paling kami kuasai.</h2>
+      <div class="equip-grid">
+        <div class="equip-item reveal">
+          <div class="equip-label">Drum Roaster</div>
+          <h3>Probat P12</h3>
+          <p>Roaster drum 12 kg buatan Jerman yang kami operasikan sejak 2019. Kontrol panas manual yang mengharuskan operator hadir penuh selama proses panggang.</p>
+        </div>
+        <div class="equip-item reveal">
+          <div class="equip-label">Data Logging</div>
+          <h3>Cropster Roast</h3>
+          <p>Setiap roast direkam secara real-time: suhu, ROR (rate of rise), dan waktu. Profil tersimpan dan bisa direplikasi untuk konsistensi batch ke batch.</p>
+        </div>
+        <div class="equip-item reveal">
+          <div class="equip-label">Cupping Setup</div>
+          <h3>SCAA-Standard Table</h3>
+          <p>Setiap batch melewati cupping session 24 jam setelah roasting. Kami menilai aroma, rasa, aftertaste, acidity, dan body sebelum memutuskan kopi siap kirim.</p>
+        </div>
+        <div class="equip-item reveal">
+          <div class="equip-label">Pengemasan</div>
+          <h3>Valve Bag Kedap Udara</h3>
+          <p>Kantong satu arah dengan de-gassing valve membuang CO₂ tanpa membiarkan oksigen masuk — menjaga kesegaran hingga 3 minggu setelah panggang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Kana<span class="dot">.</span></a>
+        <p>Specialty coffee single-origin, dipanggang segar dalam batch kecil setiap minggu di Bandung.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="index.html#contact">Langganan Bulanan</a></li>
+          <li><a href="index.html#contact">Kerja Sama Kedai</a></li>
+          <li><a href="index.html#contact">Grosir</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:halo@kanacoffee.id">halo@kanacoffee.id</a></li>
+          <li><a href="tel:+622212345678">(022) 1234 5678</a></li>
+          <li>Bandung, Jawa Barat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kana Coffee Roasters.</span>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+        <a href="#" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
